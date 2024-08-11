@@ -11,7 +11,9 @@ import java.io.IOException;
  * developed by Bu\:cker, Casanova and Da Silva  (∗Institute for Computer Science, Friedrich Schiller University Jena, Jena, Germany)
  */
 
-class AutomatonParallelSimulation{
+import serialAbelianSandpile.Grid2;
+
+class RunningGrid{
 	static final boolean DEBUG=false;//for debugging output, off
 	
 	static long startTime = 0;
@@ -56,7 +58,7 @@ class AutomatonParallelSimulation{
 	 
     public static void main(String[] args) throws IOException  {
 
-    	Grid simulationGrid;  //the cellular automaton grid
+    	Grid2 simulationGrid;  //the cellular automaton grid
     	  	
     	if (args.length!=2) {   //input is the name of the input and output files
     		System.out.println("Incorrect number of command line arguments provided.");   	
@@ -67,7 +69,7 @@ class AutomatonParallelSimulation{
 		String outputFileName=args[1]; // output file name
     
     	// Read from input .csv file
-    	simulationGrid = new GridParallel(readArrayFromCSV(inputFileName));
+    	simulationGrid = new Grid2(readArrayFromCSV(inputFileName));
     	
     	//for debugging - hardcoded re-initialisation options
     	//simulationGrid.set(rows/2,columns/2,rows*columns*2);
