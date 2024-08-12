@@ -12,13 +12,15 @@ public class Grid2 {
     private int[][] grid; 
     private int[][] updateGrid;
     private int[][] temp;
+    int avail = Runtime.getRuntime().availableProcessors() - 1;
+    public int threshold = 50; // Adjust this threshold for optimal performance
 
     public Grid2(int w, int h) {
         rows = w + 2; 
         columns = h + 2; 
         grid = new int[this.rows][this.columns];
         updateGrid = new int[this.rows][this.columns];
-        
+        threshold = rows/avail;
         for(int i = 0; i < this.rows; i++) {
             for(int j = 0; j < this.columns; j++) {
                 grid[i][j] = 0;
@@ -29,6 +31,7 @@ public class Grid2 {
 
     public Grid2(int[][] newGrid) {
         this(newGrid.length, newGrid[0].length); 
+        threshold = rows/avail;
         for(int i = 1; i < rows - 1; i++) {
             for(int j = 1; j < columns - 1; j++) {
                 this.grid[i][j] = newGrid[i - 1][j - 1];
@@ -37,7 +40,8 @@ public class Grid2 {
     }
 
     public Grid2(Grid2 copyGrid) {
-        this(copyGrid.rows - 2, copyGrid.columns - 2); 
+        this(copyGrid.rows - 2, copyGrid.columns - 2);
+        threshold = rows/avail; 
         for(int i = 0; i < rows; i++) {
             for(int j = 0; j < columns; j++) {
                 this.grid[i][j] = copyGrid.get(i, j);
@@ -82,7 +86,6 @@ public class Grid2 {
 
     private class UpdateTask extends RecursiveTask<Boolean> {
         private final int startRow, endRow;
-        private static final int THRESHOLD = 50; // Adjust this threshold for optimal performance
     
         public UpdateTask(int startRow, int endRow) {
             this.startRow = startRow;
@@ -91,11 +94,11 @@ public class Grid2 {
     
         @Override
         protected Boolean compute() {
-            if ((endRow - startRow) <= THRESHOLD) {
+            if ((endRow - startRow) <= threshold) {
                 // Process the grid segment sequentially
                 boolean change=false;
 		        //do not update border
-		        for( int i = 1; i<rows-1; i++ ) {
+		        for( int i = startRow; i<endRow; i++ ) {
 			        for( int j = 1; j<columns-1; j++ ) {
 				        updateGrid[i][j] = (grid[i][j] % 4) + 
 					        	(grid[i-1][j] / 4) +
