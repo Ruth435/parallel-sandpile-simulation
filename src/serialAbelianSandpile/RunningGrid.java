@@ -1,16 +1,17 @@
 //Copyright M.M.Kuttel 2024 CSC2002S, UCT
+//adapted from AutomatonSimulation
+//Ruth - ann Rudolph RDLRUT001
+//09/08/2024
 package serialAbelianSandpile;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-/* Serial  program to simulate an Abelian Sandpile cellular automaton
- * This is the reference sequential version (Do not modify this code)
- * Michelle Kuttel 2024, University of Cape Town
- * Adapted from "Abelian Sandpile Simulation"
- * Peachy Parallel Assignments (EduPar 2022)" 
- * developed by Bu\:cker, Casanova and Da Silva  (∗Institute for Computer Science, Friedrich Schiller University Jena, Jena, Germany)
- */
-
+//Adapted from the Serial  program to simulate an Abelian Sandpile cellular automaton
+// Michelle Kuttel 2024, University of Cape Town
+// Adapted from "Abelian Sandpile Simulation"
+// Peachy Parallel Assignments (EduPar 2022)" 
+// developed by Bu\:cker, Casanova and Da Silva  (∗Institute for Computer Science, Friedrich Schiller University Jena, Jena, Germany)
+ 
 import serialAbelianSandpile.Grid2;
 
 class RunningGrid{
